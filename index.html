@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Youth Arts & Sports Club Kulapparamba - Membership Campaign</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Register for the Youth Arts & Sports Club Kulapparamba membership campaign and get your digital membership card instantly.">
+  <meta name="keywords" content="Youth Arts & Sports Club, Kulapparamba, Membership Campaign, Member Card Generator, Registration Form">
+  <meta name="author" content="Youth Arts & Sports Club">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@700&family=Outfit:wght@300;400;600;800&family=Manjari:wght@700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="app-header">
+    <div class="header-logo">
+      <div class="logo-circle">
+        <svg viewBox="0 0 100 100" class="mini-logo">
+          <path d="M 50 15 L 85 22 C 82 60 50 85 50 85 C 50 85 18 60 15 22 Z" fill="none" stroke="var(--gold-color)" stroke-width="2"/>
+          <path d="M 38 35 L 45 35 L 45 65 L 38 65 M 62 35 L 55 35 L 55 65 L 62 65 M 45 50 L 55 50" fill="none" stroke="var(--gold-color)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">YOUTH KULAPPARAMBA</span>
+        <span class="logo-subtitle">ESTD 2024</span>
+      </div>
+    </div>
+    <nav class="nav-actions">
+      <button id="adminToggleBtn" class="btn btn-secondary btn-icon" onclick="toggleAdminPanel()">
+        <i class="fa-solid fa-gauge-high"></i>
+        <span>Admin Dashboard</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container">
+    
+    <!-- Hero / Intro -->
+    <section class="hero-section">
+      <h1 class="hero-title">Membership Campaign <span class="highlight-gold">2026</span></h1>
+      <p class="hero-desc">Be a part of our legacy. Register today and instantly receive your official digital membership card for Youth Arts & Sports Club Kulapparamba.</p>
+    </section>
+
+    <!-- Registration & Preview Grid -->
+    <div class="main-grid">
+      
+      <!-- Registration Form Card -->
+      <section class="form-container glass-card">
+        <div class="card-header">
+          <i class="fa-solid fa-id-card-clip header-icon"></i>
+          <div>
+            <h2>Register Here</h2>
+            <p>Please enter your exact details below</p>
+          </div>
+        </div>
+
+        <form id="registrationForm" onsubmit="handleRegistration(event)">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" id="fullName" placeholder="Enter your full name" required maxlength="30" oninput="updateCardPreview()">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mobileNumber">Mobile Number</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-phone input-icon"></i>
+              <input type="tel" id="mobileNumber" placeholder="10-digit mobile number" required pattern="[6-9][0-9]{9}" oninput="updateCardPreview()">
+            </div>
+            <small class="input-hint">E.g., 9876543210 (10 digits starting with 6-9)</small>
+          </div>
+
+          <div class="form-group">
+            <label for="bloodGroup">Blood Group</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-droplet input-icon icon-red"></i>
+              <select id="bloodGroup" required onchange="updateCardPreview()">
+                <option value="" disabled selected>Select blood group</option>
+                <option value="A+">A +ve (A Positive)</option>
+                <option value="A-">A -ve (A Negative)</option>
+                <option value="B+">B +ve (B Positive)</option>
+                <option value="B-">B -ve (B Negative)</option>
+                <option value="O+">O +ve (O Positive)</option>
+                <option value="O-">O -ve (O Negative)</option>
+                <option value="AB+">AB +ve (AB Positive)</option>
+                <option value="AB-">AB -ve (AB Negative)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Register & Download Card</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Live Preview Container -->
+      <section class="preview-container">
+        <div class="preview-header">
+          <h3>Live Card Preview</h3>
+          <span class="badge">Realtime</span>
+        </div>
+
+        <!-- 3D Card Tilt Wrapper -->
+        <div class="card-tilt-wrapper" id="cardTiltWrapper">
+          
+          <!-- Front of the Card -->
+          <div class="membership-card-preview" id="memberCardPreview">
+            <!-- Left Side: Gold Gradient -->
+            <div class="card-left">
+              <div class="card-club-name">
+                <span class="club-line-1">YOUTH ARTS &</span>
+                <span class="club-line-2">SPORTS CLUB</span>
+                <span class="club-line-3">KULAPPARAMBA</span>
+              </div>
+              
+              <div class="card-details-fields">
+                <div class="card-field-row">
+                  <span class="field-label">Name:</span>
+                  <span class="field-value-wrapper">
+                    <span id="previewName" class="field-value">Full Name</span>
+                  </span>
+                </div>
+                <div class="card-field-row">
+                  <span class="field-label">Phone:</span>
+                  <span class="field-value-wrapper">
+                    <span id="previewPhone" class="field-value">Mobile Number</span>
+                  </span>
+                </div>
+                <div class="card-field-row">
+                  <span class="field-label">Blood:</span>
+                  <span class="field-value-wrapper">
+                    <span id="previewBlood" class="field-value">Blood Group</span>
+                  </span>
+                </div>
+                <div class="card-field-row">
+                  <span class="field-label">Validity:</span>
+                  <span class="field-value-wrapper">
+                    <span id="previewValidity" class="field-value" style="font-size: 2.2cqw;">01/01/2026 TO 31/12/2026</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Dark Brushed Metallic -->
+            <div class="card-right">
+              <div class="brushed-overlay"></div>
+              
+              <!-- Shield Logo -->
+              <div class="shield-logo-container">
+                <img id="logoPreviewImg" src="logo.png" alt="Club Logo" class="shield-logo" style="width: 100%; height: 100%; object-fit: contain;">
+              </div>
+              <div class="card-type-text">MEMBERSHIP CARD</div>
+            </div>
+
+            <!-- Bottom Strip: Dark Charcoal with Malayalam Text -->
+            <div class="card-bottom">
+              <div class="malayalam-text">യൂത്ത് കുളപ്പറമ്പ് ആർട്സ് & സ്പോർട്സ് ക്ലബ്</div>
+              <div class="reg-text">(Reg.No : MPM/CA/282/2024 Dated - 05 JUNE 2024)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-action-bar">
+          <button id="downloadBtn" class="btn btn-gold btn-block" onclick="downloadPreviewCard()" disabled>
+            <i class="fa-solid fa-download"></i>
+            <span>Download High-Res Card</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Admin Dashboard Overlay Panel -->
+    <section class="admin-panel glass-card" id="adminPanel">
+      <div class="admin-header">
+        <div class="admin-title">
+          <i class="fa-solid fa-users-gear header-icon"></i>
+          <div>
+            <h2>Members Database</h2>
+            <p>View registered participants and download cards individually</p>
+          </div>
+        </div>
+        <button class="btn btn-close" onclick="toggleAdminPanel()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="admin-metrics">
+        <div class="metric-card">
+          <span class="metric-label">Total Registered</span>
+          <span class="metric-value" id="metricTotal">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Blood Donors (O+)</span>
+          <span class="metric-value" id="metricOPlus">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Registered Today</span>
+          <span class="metric-value" id="metricToday">0</span>
+        </div>
+      </div>
+
+      <!-- Table Controls -->
+      <div class="table-controls">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="adminSearch" placeholder="Search by name, phone or blood group..." oninput="renderAdminTable()">
+        </div>
+        <div class="action-buttons">
+          <button class="btn btn-secondary btn-icon" onclick="promptChangePasscode()">
+            <i class="fa-solid fa-key"></i>
+            <span>Change Passcode</span>
+          </button>
+          <button class="btn btn-secondary btn-icon" onclick="exportCSV()">
+            <i class="fa-solid fa-file-excel"></i>
+            <span>Export to CSV</span>
+          </button>
+          <button class="btn btn-danger btn-icon" onclick="confirmClearDatabase()">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Clear All Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Members Table -->
+      <div class="table-wrapper">
+        <table class="members-table" id="membersTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Mobile Number</th>
+              <th>Blood Group</th>
+              <th>Reg Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+            <!-- Generated dynamically -->
+            <tr>
+              <td colspan="6" class="empty-state">No members registered yet. Fill out the form above to add a member!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Admin Passcode Modal -->
+  <div class="modal-overlay" id="passcodeModal" style="display: none;">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <i class="fa-solid fa-lock header-icon"></i>
+        <div>
+          <h2>Admin Authentication</h2>
+          <p>Please enter the admin passcode to continue</p>
+        </div>
+      </div>
+      <form id="passcodeForm" onsubmit="submitPasscode(event)">
+        <div class="form-group" style="position: relative;">
+          <label for="adminPasscode">Passcode</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-key input-icon"></i>
+            <input type="password" id="adminPasscode" placeholder="Enter passcode" required>
+            <button type="button" class="btn-toggle-password" onclick="togglePasscodeVisibility()" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 5;">
+              <i class="fa-solid fa-eye" id="passcodeEye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="modal-actions" style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" onclick="closePasscodeModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Canvas for High-Resolution Card Generation (Hidden from View) -->
+  <canvas id="cardGeneratorCanvas" style="display: none;"></canvas>
+
+  <!-- Logo Base64 Data Asset -->
+  <script src="logoData.js"></script>
+  <!-- Main JS file -->
+  <script src="app.js"></script>
+</body>
+</html>
